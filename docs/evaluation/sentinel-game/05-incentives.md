@@ -24,15 +24,16 @@ The marginal value of a vote depends on where a Sentinel stands relative to the 
 The data fits this picture:
 
 - BlockSec and Candide stay above the threshold, at 84–92% all-time participation. Both receive the full grant (46,153.85 SAFE published each).
-- OpenCover (46%) and IntentGuard (11%) have received no grant (0 SAFE published). Since then, their participation has fallen to 0% over the last 7 days. Once the grant is out of reach, the remaining incentive is too small to keep voting.
+- OpenCover (46%) and IntentGuard (11%) have received no grant (0 SAFE published). Since then, their participation has fallen to 0% over the last 7 days. OpenCover has confirmed that it stopped because SAFE rewards did not cover its expenses. Once the grant is out of reach, the remaining incentive is too small to keep voting.
+- The score counts reveals only. Whether the vote was right, or survived arbitration, makes no difference (§5.4, §5.6).
 - _Inference:_ the cliff drives Sentinels to the extremes, either just above 75% or close to 0%. A participation-proportional grant, or one with a smoother taper, would keep a partly available Sentinel contributing.
 
 ## 5.3 Bond Capital Is What Actually Limits Participation
 
-Abstaining is free under the protocol. The 75% grant threshold makes it costly, but only if the Sentinel can afford to vote. Here, affording to vote means having 800 USDC.e of free balance per concurrent commitment.
+Abstaining is free under the protocol. The 75% grant threshold makes it costly, but only if the Sentinel can afford to vote. The grant score's denominator is every request in the period, so a request missed for lack of free bond capital counts against the Sentinel exactly like one it chose to skip ([§1](./01-current-game.md#safe-grants)). Here, affording to vote means having 800 USDC.e of free balance per concurrent commitment.
 
 - IntentGuard: 1,162 commits reverted with `ERC20: transfer amount exceeds balance`. Its available and locked bond balances are both 0.
-- OpenCover: 0 available and 0 locked now, and no commits in the last 7 days.
+- OpenCover: 0 available and 0 locked now, and no commits since 8 Dec. It stopped for economic reasons (§5.2), not because it ran out of capital.
 - So 2 of the 4 active Sentinels are currently unable or unwilling to fund bonds. [Capital and cost](./04-bonding-capital-and-cost.md) quantifies how much capital continuous participation needs.
 
 This produces a feedback loop:

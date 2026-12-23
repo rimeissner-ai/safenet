@@ -67,6 +67,13 @@ Source: [economics overview](https://docs.safefoundation.org/safenet-aegis/econo
 
 - Each genesis Sentinel can receive up to 400,000 SAFE over 12 months from 13 Oct 2026. Grants are paid in two-week periods, at most about 15,385 SAFE per period.
 - A Sentinel qualifies for a period only if it reaches about **75% transaction participation** in that period. Below that it keeps its fee share but gets no grant. Forfeited grants are not redistributed.
+- How participation is scored is defined in the grant scoring script, [`safenet-staking-scripts`](https://github.com/safe-fndn/safenet-staking-scripts/blob/main/src/data/sentinels.ts):
+  - **Participation = the Sentinel's valid `Revealed` events ÷ every `NewRequest` posted in the period.** Periods are bounded by block timestamps.
+  - The denominator is the same for every Sentinel. It includes requests nobody committed to and requests that ended in a timeout, and it doesn't check whether the Sentinel was active.
+  - A reveal counts toward the period of its request, but only if it lands by the period's settlement time.
+  - A commit without a reveal, or a reverted commit, adds nothing.
+  - Approve and deny reveals count the same, and losing an arbitration doesn't reduce participation. Correctness never enters the score.
+  - The threshold comparison, the grant amount and the coverage requirement are not in this script. They are documented only in prose on the economics page.
 - The documented conditions do not mention correctness or arbitration outcomes.
 - At the assumed **SAFE price of 0.06 USDC**, a full period grant is about **923 USDC**, or about 24,000 USDC a year.
 - For comparison, BlockSec, the top fee earner, earned 89.23 USDC.e in fees in the period from 10 to 23 November. Grants are about 90% of Sentinel income.

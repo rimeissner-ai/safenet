@@ -22,7 +22,7 @@ This evaluation covers how the Safenet Aegis Sentinel game (fees, per-request bo
 | Metric | Value |
 | --- | --- |
 | Requests | 2,561 all time, about 40 a day (1,128 in the last 30 days) |
-| Enrolled Sentinels | 5. Of these, 2 voted in the last 7 days and 1 has never voted |
+| Enrolled Sentinels | 5. Of these, 2 voted in the last 7 days, and 1 is a test-phase address that has never voted |
 | Participation, all time | BlockSec 92%, Candide 84%, OpenCover 46%, IntentGuard 11% |
 | Requests with ≤ 1 valid vote (last 30 d) | 16% (6% with none) |
 | Approvals resting on a single vote | 291 (15% of approvals) |

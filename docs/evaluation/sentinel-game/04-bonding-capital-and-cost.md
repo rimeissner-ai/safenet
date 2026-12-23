@@ -32,7 +32,7 @@ Simultaneously locked bonds per Sentinel, at 800 USDC.e each:
 - As of 17 Dec, 8 bonds (6,400 USDC.e) are locked: 4 each for BlockSec and Candide, all in the 4 open disputes.
 - **Capital already constrains participation.**
   - IntentGuard sent 1,435 `approve` transactions but only 272 commits went through. 1,162 commits reverted with `transfer amount exceeds balance`.
-  - OpenCover holds no bond balance now. Its last commit was on 8 Dec.
+  - OpenCover holds no bond balance now, and its last commit was on 8 Dec. It stopped because SAFE grants did not cover its expenses, an economic decision rather than a capital shortage (§4.5).
   - Its account also holds no gas, so the immediate cause of its stop is not established ([evidence gaps](./07-evidence-gaps-and-open-questions.md)).
 - **Comparison with holdings.** BlockSec holds about 10,400 USDC.e in total (7,183 free and 3,200 locked), close to its observed peak need of 9,600. Candide holds about 32,400 USDC.e.
 
@@ -90,5 +90,5 @@ Gas is not a cost driver on Gnosis Chain: the median effective gas price is 21 w
 
 - **Transactions per request.** Each request takes a separate `approve` of exactly 800 USDC.e, then `commit`, `reveal` and `claim`. Sentinels also race to call `finalize`, and most of those calls revert. That is about 5 transactions per Sentinel per request, and `commit` and `reveal` each have to land within a 30-second window.
 - **Stranded bonds.** Bonds can be stranded and need [manual recovery](../../sentinel-handbook.md#recovering-a-stranded-bond).
-- **Balances.** Running out of bond token or gas silently stops participation, as with IntentGuard and possibly OpenCover. Nothing in the protocol tells the operator.
+- **Balances.** Running out of bond token or gas silently stops participation, as with IntentGuard. Nothing in the protocol tells the operator.
 - **Exposure.** Bond capital sits in a hot key, because the sentinel has no KMS support ([handbook](../../sentinel-handbook.md)). The capital needed for reliable participation (§4.3) raises the cost of a key compromise.

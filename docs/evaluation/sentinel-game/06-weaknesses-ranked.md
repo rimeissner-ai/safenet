@@ -110,7 +110,7 @@ Each weakness is rated on its impact on **security** (a wrong verdict gets throu
 ## W7. The Permissioned Set Does Not Manage Liveness
 
 - **What we observe.**
-  - 1 of 5 active addresses has never voted, out of 2,561 eligible requests, and is still active.
+  - 1 of 5 active addresses belongs to a test-phase Sentinel that never moved to production. It has never voted on any of 2,561 eligible requests and is still enrolled.
   - Two of the four named Sentinels have been at 0% for 7 days.
   - Adding or removing a Sentinel needs a SafeDAO vote plus a 3-day delay. Nothing deactivates a Sentinel automatically.
 - **Why it matters.**
@@ -119,14 +119,14 @@ Each weakness is rated on its impact on **security** (a wrong verdict gets throu
 - **What the follow-on project should do.**
   - Decide whether entry should be open (stake-based) or kept curated.
   - Track liveness and deactivate Sentinels automatically.
-  - Note that operator feedback says willing Sentinels exist, so the barrier is capital (W2, W4), not the permissioning itself.
+  - Note that operator feedback says willing Sentinels exist. What keeps them active is economics: capital (W2, W4) and income (W6, which is why OpenCover left), not the permissioning itself.
 
 ## W8. Operational Fragility of Per-Request Bonding
 
 - **What we observe.**
   - Each Sentinel sends about 5 transactions per request, including an `approve` per commit and many reverted `finalize` races.
   - Bonds can be stranded and need manual recovery.
-  - Running out of bond token or gas fails silently (IntentGuard, and possibly OpenCover).
+  - Running out of bond token fails silently (IntentGuard).
   - Requests nobody committed to are never finalized, so 71 sponsor fees (28.4 USDC.e) were never refunded.
   - Bonds are held in a hot key without KMS support.
 - **Why it matters.**
