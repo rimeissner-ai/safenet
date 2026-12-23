@@ -56,7 +56,7 @@ Each weakness is rated on its impact on **security** (a wrong verdict gets throu
   - **291 approvals (15%) had a single vote**, 93 of them in the last 30 days, and 6% of recent requests had no vote at all.
   - Sentinels voted `secure` on transactions the Council later ruled insecure 33 times. Those cases were caught only because a second Sentinel was present.
   - Extrapolating from that rate, about 3 transactions approved on a single vote may have been insecure. This estimate is rough and unverified.
-  - No challenge, audit or penalty exists for wrong unanimous verdicts, and the grant does not depend on being correct.
+  - A unanimous outcome is never revisited, even when a single vote decided it, and the grant does not depend on the outcome.
 - **Why it matters.**
   - The network's safety rests on "at least one competent Sentinel voted and dissented", and the protocol does not enforce it.
   - Its impact is **latent today**, because no `SafenetGuard` is bound to a Safe. It becomes the top-ranked weakness once Safes rely on attestations to block execution.

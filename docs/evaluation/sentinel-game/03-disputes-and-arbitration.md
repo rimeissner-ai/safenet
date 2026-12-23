@@ -91,5 +91,5 @@ Each ruling's rationale cites the rule it rests on. By the first rule cited:
 | Disputes are rare enough to rule on by hand | **Holds today, but straining** | About 9 cases a week, and handling time doubled over the last 30 days. Office-hours rulings add 2–3 days to cases frozen on Fridays and in the evening. |
 | A split shows genuine ambiguity | **Partly** | 74% concern a single principle-based rule, often in patterns precedent already covers. |
 | The Council gets the evidence it needs from the protocol | **No** | No Sentinel evidence existed before `8f048de`, and Sentinels still do not supply it. The Council collects it itself for every case. |
-| Unanimity means correctness | **Unverified** | 15% of approvals had one vote. The measured false-negative rate suggests some error is present. |
+| A unanimous vote reflects several independent assessments | **Not always** | 15% of approvals had only one vote. Individual Sentinels voted `secure` 33 times where the Council later ruled `insecure`, so a single vote is a weak basis for an outcome. |
 | A ruling finishes the job | **No** | No disputed transaction is ever attested. In 59 of 91 cases the Council ruled secure, and the user still had to propose again. |
