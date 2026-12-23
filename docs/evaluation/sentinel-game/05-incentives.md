@@ -44,18 +44,19 @@ This produces a feedback loop:
 
 A single dispute can therefore cost a Sentinel far more through lost grant than through the 0.40 slash, even when that Sentinel voted correctly. This matches what operators report: high bonds combined with long arbitration is their main pain point.
 
-## 5.4 Dissent Is Expensive and Unrewarded
+## 5.4 Dissent Is Expensive and Barely Rewarded
 
 For a Sentinel that suspects a problem its peers might miss:
 
 |  | Vote with the expected majority | Dissent (and be right) |
 | --- | --- | --- |
-| Fee | +f/k now | +f/k after the ruling |
+| Fee | +f/k now (0.10–0.20 with k = 2–4) | +f/k_win after the ruling (up to the full 0.40 as a lone dissenter); each Sentinel on the losing side is slashed 0.40 |
 | Capital | Released in about 1 minute | Locked for days |
 | Grant risk | none | Can fall below the 75% threshold (§5.3) |
 | Transaction outcome | Attested (if secure) | Never attested, whatever the ruling |
 
-- Dissenting is rational only if the Sentinel cares about the outcome for its own sake, such as reputation or mission. The protocol pays nothing extra for catching what others missed.
+- Fees do reward being right, but only in disputes. The Council's ruling decides which side receives the fee, and the losers pay for the sponsor's refund through their slash. A lone dissenter who turns out to be right earns at most 0.40 instead of 0.10–0.20, so the reward for catching what others missed is about 0.20–0.30 USDC.e.
+- That reward is tiny next to what dissent puts at risk: capital locked for days, a possible lost grant (§5.3), and a 0.40 slash if the Council disagrees. Dissenting is rational only if the Sentinel also cares about the outcome for its own sake, such as reputation or mission.
 - _Inference:_ this pushes Sentinels to converge on the reference engine's verdict and to avoid judgement calls that depart from it. It also weakens the diversity argument for having several Sentinels. Correlated engines produce correlated errors, and unanimous errors are never reviewed (§5.6).
 - Ambiguity works the other way. Under Charter §3.8, evenly balanced evidence is ruled `insecure`. Once a Sentinel does dissent, an `insecure` vote has the better odds in arbitration. This favours blocking over approving, which is safe but hurts liveness.
 
@@ -68,7 +69,7 @@ For a Sentinel that suspects a problem its peers might miss:
 
 ## 5.6 Unanimous Outcomes Are Never Checked
 
-- A unanimous request is final. No challenge window, sampling or audit exists. Nothing in the grant or fee rules depends on being right.
+- A unanimous request is final. No challenge window, sampling or audit exists. In a unanimous request, every voter receives the fee, so the fee rewards agreeing with peers rather than verified correctness. The grant ignores correctness altogether. Only a dispute ever checks a vote against an independent judgement.
 - There is no quorum. In the last 30 days, 115 of 1,128 requests (10%) were decided by a **single** Sentinel's vote, and 69 (6%) got no valid vote at all ([sentinels dashboard](https://dune.com/safe/safenet-sentinels)). A secure vote from one Sentinel is enough for validators to attest.
 - _Inference:_ the security assumption is "at least one honest and competent Sentinel votes on each request". The protocol does not enforce it; it holds only as long as participation holds. Today the guard is not bound to any Safe, so a wrong attestation has no on-chain effect yet. This becomes the top risk once Safes rely on the guard.
 
